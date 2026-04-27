@@ -9,7 +9,6 @@ from sklearn.svm import LinearSVC
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
 
-# 1. Veri Hazırlığı
 with open('intents.json', 'r', encoding='utf-8') as f:
     data = json.load(f)
 
@@ -39,13 +38,11 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 model = LinearSVC(C=1.0, class_weight='balanced', random_state=42)
 model.fit(X_train, y_train)
 
-# 3. CHATBOT CEVAP FONKSİYONU
 def get_bot_response(user_input):
     # Girişi temizle ve kökle
     cleaned = clean_text(user_input)
     lem_input = " ".join([lemmatizer.lemmatize(w) for w in cleaned.split()])
     
-    # Tahmin et
     input_vector = model_tfidf.transform([lem_input])
     tag = model.predict(input_vector)[0]
     
@@ -56,7 +53,6 @@ def get_bot_response(user_input):
             
     return "I'm sorry, I couldn't understand that. Can you rephrase?", tag
 
-# 4. CANLI SOHBET DÖNGÜSÜ (Terminal Chat)
 print("-" * 50)
 print("UNIVERSITY BOT CANLI SOHBET BAŞLADI! (Çıkmak için 'quit' yaz)")
 print(f"Model Başarı Oranı: %{accuracy_score(y_test, model.predict(X_test))*100:.2f}")
