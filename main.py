@@ -46,9 +46,8 @@ def get_bot_response(user_input):
     input_vector = model_tfidf.transform([lem_input])
     tag = model.predict(input_vector)[0]
     
-    # JSON içinde bu tag'e ait cevapları bul ve rastgele birini seç
     for intent in data['intents']:
-        if intent['intent'] == tag: # Senin setinde 'intent' olduğu için böyle
+        if intent['intent'] == tag: 
             return random.choice(intent['responses']), tag
             
     return "I'm sorry, I couldn't understand that. Can you rephrase?", tag
